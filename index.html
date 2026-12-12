@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020805">
+<title>KS-OS · Kushagra Swami</title>
+<meta name="description" content="Kushagra Swami · Head of design · Design is the moat, in the AI age.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KS-OS">
+<meta property="og:title" content="KS-OS · Kushagra Swami">
+<meta property="og:description" content="Kushagra Swami · Head of design · Design is the moat, in the AI age.">
+<meta property="og:url" content="https://crt.kushagraswami.com/">
+<meta property="og:image" content="https://crt.kushagraswami.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A green CRT terminal booting KS-OS for Kushagra Swami">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kushagra_swami1">
+<meta name="twitter:creator" content="@kushagra_swami1">
+<meta name="twitter:title" content="KS-OS · Kushagra Swami">
+<meta name="twitter:description" content="Kushagra Swami · Head of design · Design is the moat, in the AI age.">
+<meta name="twitter:image" content="https://crt.kushagraswami.com/og.png">
+<!-- Kushagra's loader, unchanged (Desktop/CRT Monitor/ks-loader/loader) -->
+<link rel="stylesheet" href="loader/ks-loader.css">
+<script src="loader/ks-theme.js"></script>
+<script>
+  /* Public page: no song. "Jump" (Van Halen) is licensed for private use only. */
+  window.KS.THEME.music.src = "";
+</script>
+<script src="loader/ks-content.js"></script>
+<script src="loader/crt-renderer.js"></script>
+<script src="loader/ks-sound.js"></script>
+<script src="loader/ks-loader.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #020805; }
+  noscript a { color: #80e285; font: 16px/1.6 ui-monospace, Menlo, monospace; display: block; padding: 40px; }
+</style>
+</head>
+<body>
+<div id="ks-loader" class="ks-loader" style="background:#020805"></div>
+<noscript><a href="https://kushagraswami.com">Open Kushagra Swami's portfolio</a></noscript>
+<script>
+  /* Standalone page: nothing else to load, so the loader tracks the page load itself.
+     The final ENTER powers the screen off, then opens the current portfolio. */
+  window.addEventListener("ksloader:finished", function () {
+    setTimeout(function () { window.location.href = "https://kushagraswami.com"; }, 150);
+  });
+  KS.Loader.start({ auto: true });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ee0723dd06b14ce29e22f37c113cc820"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

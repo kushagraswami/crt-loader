@@ -1,0 +1,43 @@
+/* KS-OS loader styles. Colours come from ks-theme.js through CSS variables set at start. */
+.ks-loader { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.ks-loader.ks-done { display: none; }
+.ks-backdrop { position: absolute; inset: 0; background: var(--ks-page-bg, #020805); }
+.ks-crt { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.ks-crt canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* CSS-only fallback (no WebGL): flat text plus CSS scanlines and vignette */
+.ks-crt .ks-flat { filter: blur(0.2px) contrast(1.1); }
+.ks-crt.ks-fallback::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.28) 2px 3px),
+              radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); }
+
+/* power-off: beam and dot */
+.ks-beam { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; opacity: 0;
+  background: var(--ks-dot, #eafff3); box-shadow: 0 0 10px 2px var(--ks-dot-glow, #78ffbe), 0 0 28px 6px var(--ks-dot-glow, #78ffbe);
+  transform-origin: 50% 50%; pointer-events: none; }
+.ks-dot { position: absolute; left: 50%; top: 50%; width: var(--ks-dot-size, 7px); height: var(--ks-dot-size, 7px);
+  margin: calc(var(--ks-dot-size, 7px) / -2) 0 0 calc(var(--ks-dot-size, 7px) / -2); border-radius: 50%; opacity: 0;
+  background: var(--ks-dot, #eafff3); box-shadow: 0 0 8px 2px var(--ks-dot-glow, #78ffbe), 0 0 22px 6px var(--ks-dot-glow, #78ffbe);
+  pointer-events: none; }
+
+/* real buttons laid over the painted text, so keyboards and screen readers can use them */
+.ks-hit { position: absolute; margin: 0; padding: 0; border: 0; background: transparent; color: transparent;
+  cursor: pointer; min-width: 44px; min-height: 44px; border-radius: 4px; font: inherit; }
+.ks-hit[hidden] { display: none; }
+.ks-hit:focus { outline: none; }
+.ks-hit:focus-visible { outline: 1px dashed var(--ks-ink, #8df0b4); outline-offset: 2px; }
+
+
+.ks-mute { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+  min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent; cursor: pointer;
+  font: 600 13px/44px ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.04em;
+  color: var(--ks-dim, #4f9a76); text-shadow: 0 0 6px var(--ks-dim-glow, rgba(28,236,132,0.45)); }
+.ks-mute:hover { color: var(--ks-ink, #8df0b4); }
+.ks-mute:focus { outline: none; }
+.ks-mute:focus-visible { outline: 1px dashed var(--ks-ink, #8df0b4); }
+
+/* sound button that stays on screen after the loader when the song keeps playing */
+.ks-mute.ks-mute-float { position: fixed; z-index: 2147483001; background: rgba(2, 8, 5, 0.7); }
+
+.ks-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
