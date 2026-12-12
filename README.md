@@ -8,6 +8,6 @@ Designed by [Kushagra Swami](https://github.com/kushagraswami), built with Claud
 
 ---
 
-© 2026 Kushagra Swami. All rights reserved. The code is public to read and learn from; please ask before reusing it.
+MIT License © 2026 Kushagra Swami (see `LICENSE`). Use it, remix it, ship it; just keep the copyright notice.
 
 The CRT shader comes from ThreeUI by Meng To under the MIT License (see `THIRD_PARTY_NOTICES.md`).
